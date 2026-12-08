@@ -99,7 +99,7 @@ export function createOffice(canvas, opts = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#0a1020');
-  scene.fog = new THREE.Fog('#0a1020', 58, 130);
+  scene.fog = new THREE.Fog('#0a1020', 85, 190);
 
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
   const target = new THREE.Vector3(0, 1.5, -1.5);
@@ -443,7 +443,16 @@ export function createOffice(canvas, opts = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (w < 700) { goal.radius = Math.max(goal.radius, 46); goal.phi = Math.min(goal.phi, 0.62); }
+    if (w < 700) {
+      camera.fov = 52;
+      camera.updateProjectionMatrix();
+      goal.radius = Math.max(goal.radius, 55);
+      goal.phi = Math.min(goal.phi, 0.5);
+      goal.target.set(0, 0.4, -1.5);
+    } else {
+      camera.fov = 46;
+      camera.updateProjectionMatrix();
+    }
   }
   const ro = new ResizeObserver(resize);
   ro.observe(canvas.parentElement);
@@ -470,11 +479,11 @@ export function createOffice(canvas, opts = {}) {
     },
     focus(kind, id, state) {
       if (kind === 'reset') {
-        goal.target.set(0, 1.2, -1.5);
         const narrow = window.innerWidth < 700;
-        goal.radius = narrow ? 46 : 26;
+        goal.target.set(0, narrow ? 0.4 : 1.2, -1.5);
+        goal.radius = narrow ? 55 : 26;
         goal.theta = 0;
-        goal.phi = narrow ? 0.6 : 0.9;
+        goal.phi = narrow ? 0.5 : 0.9;
         return;
       }
       if (kind === 'member' && state) {
