@@ -270,19 +270,6 @@ export function createOffice(canvas, opts = {}) {
     scene.add(rib);
   }
 
-  // شرائط إضاءة على الحوائط
-  const stripMat = new THREE.MeshBasicMaterial({ color: 0x8fe9e0, transparent: true, opacity: 0.55 });
-  [3.05].forEach((y, i) => {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(28, 0.05, 0.05), stripMat);
-    bar.position.set(0, y, -9.6 + 0.25);
-    scene.add(bar);
-  });
-  [-14.7, 14.7].forEach((x) => {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 17), stripMat);
-    bar.position.set(x, 2.6, 0);
-    scene.add(bar);
-  });
-
   /* ---------- الاستقبال ---------- */
   const reception = new THREE.Group();
   const stoneMat = new THREE.MeshStandardMaterial({ color: 0x39414c, roughness: 0.28, metalness: 0.55 });
